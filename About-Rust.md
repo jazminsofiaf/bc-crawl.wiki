@@ -3,32 +3,22 @@
 ## Variables
 The variables are all inmutable by default.
 
->`fn main() {`
-
->` let x = 5;`
-
->` println!("The value of x is: {}", x);`
-
->`x = 6;`
-
->` println!("The value of x is: {}", x);`
-
-> `}`
+>     fn main() {
+>         let x = 5;
+>         println!("The value of x is: {}", x);
+>         x = 6;
+>         println!("The value of x is: {}", x);
+>     }
 
 would rise a compilation error. 
 To make them mutable the keyword mut should be use
 
->     `fn main() {`
-
->` let mut x = 5;`
-
->` println!("The value of x is: {}", x);`
-
->`x = 6;`
-
->` println!("The value of x is: {}", x);`
-
-> `}`
+>     fn main() {
+>         let mut x = 5;
+>         println!("The value of x is: {}", x);
+>         x = 6;
+>         println!("The value of x is: {}", x);
+>     }
 
 ## closures
 Rust’s closures are anonymous functions you can save in a variable or pass as arguments to other functions. You can create the closure in one place and then call the closure to evaluate it in a different context. 
