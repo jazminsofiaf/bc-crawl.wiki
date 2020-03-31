@@ -22,7 +22,8 @@ To make them mutable the keyword mut should be use
 
 ## Ownership
 
-variables are in charge of freeing their own resources (value of references). resources can only have one owner to prevents resources from being freed more than once. When doing assignments (let x = y) or passing function arguments by value (foo(x)), the ownership of the resources is transferred. In Rust-speak, this is known as a move. After moving resources, the previous owner can no longer be used. This avoids creating dangling pointers.
+variables are in charge of freeing their own resources (value of references). resources can only have one owner to prevents resources from being freed more than once. When doing assignments (let x = y) or passing function arguments by value (foo(x)), the ownership of the resources is transferred. In Rust-speak, this is known as a **_move_**
+. After moving resources, the previous owner can no longer be used. This avoids creating dangling pointers.
 
 
 >     // This function takes ownership of the heap allocated memory
@@ -65,7 +66,46 @@ variables are in charge of freeing their own resources (value of references). re
 >         // Error! Same reason as the previous Error
 >         //  println!("b contains: {}", b);
 >     }
+## Borrowing = passing ref
+Instead of passing objects by value (T), objects can be passed by reference (&T). That is called borrowing and male possible accessing data without taking ownership over it.
 
+The compiler statically guarantees (via its borrow checker) that references always point to valid objects. That is, while references to an object exist, the object cannot be destroyed.
+>     // This function takes ownership of a box and destroys it
+>     fn eat_box_i32(boxed_i32: Box<i32>) {
+>         println!("Destroying box that contains {}", boxed_i32);
+>     }
+
+>     // This function borrows an i32
+>     fn borrow_i32(borrowed_i32: &i32) {
+>         println!("This int is: {}", borrowed_i32);
+>     }
+
+>     fn main() {
+>         // Create a boxed i32, and a stacked i32
+>         let boxed_i32 = Box::new(5_i32);
+>         let stacked_i32 = 6_i32;
+>     
+>         // Borrow the contents of the box. Ownership is not taken,
+>         // so the contents can be borrowed again.
+>         borrow_i32(&boxed_i32);
+>         borrow_i32(&stacked_i32);
+>     
+>         {
+>             // Take a reference to the data contained inside the box
+>             let _ref_to_i32: &i32 = &boxed_i32;
+>     
+>             // Error!
+>             // Can't destroy `boxed_i32` while the inner value is borrowed later in scope.
+>             // eat_box_i32(boxed_i32);
+>     
+>             // Attempt to borrow `_ref_to_i32` after inner value is destroyed
+>             borrow_i32(_ref_to_i32);
+>             // `_ref_to_i32` goes out of scope and is no longer borrowed.
+>         }
+>     
+>         // `boxed_i32` can now give up ownership to `eat_box` and be destroyed
+>         eat_box_i32(boxed_i32);
+>     }
 
 ## closures
 Rust’s closures are anonymous functions you can save in a variable or pass as arguments to other functions. You can create the closure in one place and then call the closure to evaluate it in a different context. 
