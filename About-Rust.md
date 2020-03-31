@@ -110,6 +110,18 @@ The compiler statically guarantees (via its borrow checker) that references alwa
 
 If you want to force the closure to take ownership of the values it uses in the environment, you can use the move keyword before the parameter list.
 
+>     fn main() {
+>        let x = vec![1, 2, 3];
+>     
+>         let equal_to_x = move |z| z == x;
+>     
+>         println!("can't use x here: {:?}", x);
+>     
+>         let y = vec![1, 2, 3];
+>     
+>         assert!(equal_to_x(y));
+>     }
+
 
 ## closures
 Rust’s closures are anonymous functions you can save in a variable or pass as arguments to other functions. You can create the closure in one place and then call the closure to evaluate it in a different context. 
