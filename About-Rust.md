@@ -107,6 +107,10 @@ The compiler statically guarantees (via its borrow checker) that references alwa
 >         eat_box_i32(boxed_i32);
 >     }
 
+
+If you want to force the closure to take ownership of the values it uses in the environment, you can use the move keyword before the parameter list.
+
+
 ## closures
 Rust’s closures are anonymous functions you can save in a variable or pass as arguments to other functions. You can create the closure in one place and then call the closure to evaluate it in a different context. 
 
