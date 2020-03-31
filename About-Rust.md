@@ -68,6 +68,10 @@ we can save a closure in a trait using generics
 >             }
 >         }
 >     }
+
+>     let mut expensive_result = Cacher::new(|num| {
+>             num + 1;
+>         });
  
 ## Files
 
