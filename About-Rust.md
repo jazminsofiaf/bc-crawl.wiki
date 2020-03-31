@@ -18,7 +18,7 @@ The variables are all inmutable by default.
 would rise a compilation error. 
 To make them mutable the keyword mut should be use
 
->`fn main() {`
+>     `fn main() {`
 
 >` let mut x = 5;`
 
@@ -34,20 +34,19 @@ To make them mutable the keyword mut should be use
 Rust’s closures are anonymous functions you can save in a variable or pass as arguments to other functions. You can create the closure in one place and then call the closure to evaluate it in a different context. 
 
 >     `fn generate_workout(intensity: u32, random_number: u32) {`
->     `let expensive_closure = |num| {`
->         `.....`
->     `};`
-
->     `if intensity < 25 {`
->         `println!(expensive_closure(intensity));`
->     `} else {`
->         `if random_number == 3 {`
->             `println!("Take a break today! Remember to stay hydrated!");`
->         `} else {`
->             `println!(expensive_closure(intensity));`
+>         `let expensive_closure = |num| {`
+>                `.....`
+>          `};`
+>          `if intensity < 25 {`
+>               `println!(expensive_closure(intensity));`
+>          `} else {`
+>              `if random_number == 3 {`
+>                  `println!("Take a break today! Remember to stay hydrated!");`
+>               `} else {`
+>                  `println!(expensive_closure(intensity));`
+>               `}`
 >         `}`
->     `}`
-> `}`
+>      `}`
  
 ## Files
 
