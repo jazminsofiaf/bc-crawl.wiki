@@ -38,7 +38,14 @@ Rust’s closures are anonymous functions you can save in a variable or pass as 
 >         }
 >      }
 
-Closures don’t require you to annotate the types of the parameters or the return value like fn functions do.
+Closures don’t require you to annotate the types of the parameters or the return value like fn functions do. But closure definitions will have one concrete type inferred for each of their parameters and for their return value.
+
+>     let example_closure = |x| x;
+>     let s = example_closure(String::from("hello"));
+>     let n = example_closure(5);
+
+would return an error, because it would expect receive a string and return an string (inferred for the first usage)
+ 
  
 ## Files
 
