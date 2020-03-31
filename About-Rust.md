@@ -115,7 +115,7 @@ If you want to force the closure to take ownership of the values it uses in the 
 >     
 >         let equal_to_x = move |z| z == x;
 >     
->         println!("can't use x here: {:?}", x);
+>         // println!("can't use x here: {:?}", x);
 >     
 >         let y = vec![1, 2, 3];
 >     
