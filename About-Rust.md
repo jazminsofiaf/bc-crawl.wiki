@@ -37,6 +37,8 @@ Rust’s closures are anonymous functions you can save in a variable or pass as 
 >               }
 >         }
 >      }
+
+Closures don’t require you to annotate the types of the parameters or the return value like fn functions do.
  
 ## Files
 
