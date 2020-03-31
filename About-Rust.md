@@ -1,5 +1,3 @@
-# Special characteristics 
-
 ## Variables
 The variables are all inmutable by default.
 
@@ -187,6 +185,22 @@ Many programming languages provide their own special implementation of threads. 
 The green-threading M:N model requires a larger language runtime to manage threads. As such, the Rust standard library only provides an implementation of 1:1 threading.
 to create a thread
 
-> `thread::spawn(|| { println!("in other thread") } );`
+>     thread::spawn(|| { println!("in other thread") } );
+
+The thread closures must use move keyword, otherwise it could generate bus.
+Lets see an example:
+>     fn main() {
+>         let v = vec![1, 2, 3];
+>     
+>         let handle = thread::spawn(|| {
+>             println!("Here's a vector: {:?}", v);
+>         });
+>     
+>         drop(v); // oh no!
+>     
+>         handle.join().unwrap();
+>     }
+
+If we were allowed to run this code, there’s a possibility the spawned thread would be immediately put in the background without running at all. The spawned thread has a reference to v inside, but the main thread immediately drops v, using the drop function we discussed in Chapter 15. Then, when the spawned thread starts to execute, v is no longer valid, so a reference to it is also invalid. Oh no!
 
 
