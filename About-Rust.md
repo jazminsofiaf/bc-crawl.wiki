@@ -46,6 +46,28 @@ Closures don’t require you to annotate the types of the parameters or the retu
 
 would return an error, because it would expect receive a string and return an string (inferred for the first usage)
  
+
+we can save a closure in a trait using generics
+
+>     impl<T> Cacher<T>where T: Fn(u32) -> u32{
+>         fn new(closure: T) -> Cacher<T> {
+>             Cacher {
+>                 closure,
+>                 value: None,
+>             }
+>         }
+>     
+>         fn value(&mut self, arg: u32) -> u32 {
+>             match self.value {
+>                 Some(v) => v,
+>                 None => {
+>                     let v = (self.closure)(arg);
+>                     self.value = Some(v);
+>                     v
+>                 },
+>             }
+>         }
+>     }
  
 ## Files
 
