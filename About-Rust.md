@@ -207,3 +207,16 @@ If we were allowed to run this code, there’s a possibility the spawned thread 
 One major tool Rust has for accomplishing message-sending concurrency is the channel, a programming concept that Rust’s standard library provides an implementation of. You can imagine a channel in programming as being like a channel of water, such as a stream or a river. If you put something like a rubber duck or boat into a stream, it will travel downstream to the end of the waterway.
 
 >     let (transmitter, receiver) = mpsc::channel();
+
+example of usage
+>     fn main() {
+>         let (tx, rx) = mpsc::channel();
+>     
+>         thread::spawn(move || {
+>             let val = String::from("hi");
+>             tx.send(val).unwrap();
+>         });
+>     
+>         let received = rx.recv().unwrap();
+>         println!("Got: {}", received);
+>     }
