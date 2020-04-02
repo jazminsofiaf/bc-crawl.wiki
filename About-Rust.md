@@ -254,7 +254,7 @@ It is important to know that the recv() is safe, wait until value is assigned to
 >         let (address_channel_tx,address_channel_rx) = mpsc::channel();
 >         
 >         let handle = thread::spawn(move || {
->             for i in 1..10 {
+>             for i in 1..5 {
 >                 println!("hi number {} from the spawned thread!", i);
 >                 thread::sleep(Duration::from_millis(1));
 >             }
@@ -274,35 +274,41 @@ It is important to know that the recv() is safe, wait until value is assigned to
 >     }
 
 would print
-> `hi number 1 from the main thread!`
-> `hi number 1 from the spawned thread!`
-> `hi number 2 from the main thread!`
-> `hi number 2 from the spawned thread!`
-> `hi number 3 from the main thread!`
-> `hi number 3 from the spawned thread!`
-> `hi number 4 from the main thread!`
-> `hi number 4 from the spawned thread!`
-> `hi number 5 from the spawned thread!`
-> `hi number 6 from the spawned thread!`
-> `hi number 7 from the spawned thread!`
-> `hi number 8 from the spawned thread!`
-> `hi number 9 from the spawned thread!`
-> `recivi: 3`
+> hi number 1 from the main thread!
+
+> hi number 1 from the spawned thread!
+
+> hi number 2 from the main thread!
+
+> hi number 2 from the spawned thread!
+
+> hi number 3 from the main thread!
+
+> hi number 3 from the spawned thread!
+
+> hi number 4 from the main thread!
+
+> hi number 4 from the spawned thread!
+
+> recivi: 3
+
 
 but if we uncomment the first one the main thread will wait for the spawned thread to finish
 
-> `hi number 1 from the spawned thread!`
-> `hi number 2 from the spawned thread!`
-> `hi number 3 from the spawned thread!`
-> `hi number 4 from the spawned thread!`
-> `hi number 5 from the spawned thread!`
-> `hi number 6 from the spawned thread!`
-> `hi number 7 from the spawned thread!`
-> `hi number 8 from the spawned thread!`
-> `hi number 9 from the spawned thread!`
-> `recivi: 3`
+> hi number 1 from the spawned thread!
 
-> `hi number 1 from the main thread!`
-> `hi number 2 from the main thread!`
-> `hi number 3 from the main thread!`
-> `hi number 4 from the main thread!`
+> hi number 2 from the spawned thread!
+
+> hi number 3 from the spawned thread!
+
+> hi number 4 from the spawned thread!
+
+> recivi: 3
+
+> hi number 1 from the main thread!
+
+> hi number 2 from the main thread!
+
+> hi number 3 from the main thread!
+
+> hi number 4 from the main thread!
