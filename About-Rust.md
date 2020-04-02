@@ -36,11 +36,14 @@ A **static** variable can be mutable and therefore can either be modified or rea
 >     static mut FOO: Foo = Foo(5);
 >     
 >     fn main() {
+>       unsafe {
 >         FOO = Foo(1); 
 >         FOO.0 = 2; 
+>       }
 >     }
 
-A 'static lifetime is the longest possible lifetime, and lasts for the lifetime of the running program. It is stored in the read-only memory of the binary
+A 'static lifetime is the longest possible lifetime, and lasts for the lifetime of the running program. It is stored in the read-only memory of the binary. As many threads can use the variable (read it and change it at the same time) it is important to use an unsafe block to make it as an atomic transaction. 
+
 ## Ownership
 
 variables are in charge of freeing their own resources (value of references). resources can only have one owner to prevents resources from being freed more than once. When doing assignments (let x = y) or passing function arguments by value (foo(x)), the ownership of the resources is transferred. In Rust-speak, this is known as a **_move_**
