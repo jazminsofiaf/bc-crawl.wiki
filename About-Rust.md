@@ -17,7 +17,29 @@ To make them mutable the keyword mut should be use
 >         x = 6;
 >         println!("The value of x is: {}", x);
 >     }
+## Static vs Constant
+A const variable in Rust is immutable. You neither can reassign nor modify it:
 
+>     struct Foo(u32);
+>     
+>     const FOO: Foo = Foo(5);
+>     
+>     fn main() {
+>         FOO = Foo(1); //illegal
+>         FOO.0 = 2; //illegal
+>     }
+
+A static variable can be mutable and therefore can either be modified or reassigned. Note that writing/modifying a global static variable is unsafe and therefore needs an unsafe block:
+
+>     struct Foo(u32);
+>     
+>     static mut FOO: Foo = Foo(5);
+>     
+>     fn main() {
+>         FOO = Foo(1); 
+>         FOO.0 = 2; 
+>     }
+A static variable can be mutable and therefore can either be modified or reassigned. Note that writing/modifying a global static variable is unsafe and therefore needs an unsafe block:
 ## Ownership
 
 variables are in charge of freeing their own resources (value of references). resources can only have one owner to prevents resources from being freed more than once. When doing assignments (let x = y) or passing function arguments by value (foo(x)), the ownership of the resources is transferred. In Rust-speak, this is known as a **_move_**
