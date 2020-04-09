@@ -1,4 +1,15 @@
+## Basics
+Perhaps programing in rust is more tedious because all the compilation errors, but it guarantees safe programs.
+Rust is a statically and strongly typed programming language. _Statically_ means that all types are known at compile-time, _strongly_ means that these types are designed to make it harder to write incorrect programs.
+A successful compilation means you have a much better guarantee of correctness than with any other language.
+
+
 ## Variables
+
+Rust has different behaviour than other languages. In a language where variables are always references (like Java or Python). In C++, a variable has a value, and it is copied to  new variable in assignation. But Rust moves the value. It doesn't see  types as copyable ("does not implement the Copy trait").
+
+We would not see this with 'primitive' types like numbers, since they are just values; they are allowed to be copyable because they are cheap to copy.
+
 The variables are all inmutable by default.
 
 >     fn main() {
@@ -17,32 +28,6 @@ To make them mutable the keyword mut should be use
 >         x = 6;
 >         println!("The value of x is: {}", x);
 >     }
-## Static vs Constant
-A **const** variable in Rust is immutable. You neither can reassign nor modify it:
-
->     struct Foo(u32);
->     
->     const FOO: Foo = Foo(5);
->     
->     fn main() {
->         FOO = Foo(1); //illegal
->         FOO.0 = 2; //illegal
->     }
-When you compile a binary, all const "occurrences" (where you use that const in your source code) will be replaced by that value directly
-
-A **static** variable can be mutable and therefore can either be modified or reassigned. Note that writing/modifying a global static variable is unsafe and therefore needs an unsafe block:
->     struct Foo(u32);
->     
->     static mut FOO: Foo = Foo(5);
->     
->     fn main() {
->       unsafe {
->         FOO = Foo(1); 
->         FOO.0 = 2; 
->       }
->     }
-
-A 'static lifetime is the longest possible lifetime, and lasts for the lifetime of the running program. It is stored in the read-only memory of the binary. As many threads can use the variable (read it and change it at the same time) it is important to use an unsafe block to make it as an atomic transaction. 
 
 ## Ownership
 
@@ -145,6 +130,34 @@ If you want to force the closure to take ownership of the values it uses in the 
 >     
 >         assert!(equal_to_x(y));
 >     }
+
+
+## Static vs Constant
+A **const** variable in Rust is immutable. You neither can reassign nor modify it:
+
+>     struct Foo(u32);
+>     
+>     const FOO: Foo = Foo(5);
+>     
+>     fn main() {
+>         FOO = Foo(1); //illegal
+>         FOO.0 = 2; //illegal
+>     }
+When you compile a binary, all const "occurrences" (where you use that const in your source code) will be replaced by that value directly
+
+A **static** variable can be mutable and therefore can either be modified or reassigned. Note that writing/modifying a global static variable is unsafe and therefore needs an unsafe block:
+>     struct Foo(u32);
+>     
+>     static mut FOO: Foo = Foo(5);
+>     
+>     fn main() {
+>       unsafe {
+>         FOO = Foo(1); 
+>         FOO.0 = 2; 
+>       }
+>     }
+
+A 'static lifetime is the longest possible lifetime, and lasts for the lifetime of the running program. It is stored in the read-only memory of the binary. As many threads can use the variable (read it and change it at the same time) it is important to use an unsafe block to make it as an atomic transaction. 
 
 
 ## closures
