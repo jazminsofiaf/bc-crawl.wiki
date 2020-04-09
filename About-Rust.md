@@ -6,11 +6,7 @@ A successful compilation means you have a much better guarantee of correctness t
 
 ## Variables
 
-Rust has different behaviour than other languages. In a language where variables are always references (like Java or Python). In C++, a variable has a value, and it is copied to  new variable in assignation. But Rust moves the value. It doesn't see  types as copyable ("does not implement the Copy trait").
-
-We would not see this with 'primitive' types like numbers, since they are just values; they are allowed to be copyable because they are cheap to copy.
-
-The variables are all inmutable by default.
+Rust has different behaviour than other languages. First of all the variables are all inmutable by default.
 
 >     fn main() {
 >         let x = 5;
@@ -28,6 +24,29 @@ To make them mutable the keyword mut should be use
 >         x = 6;
 >         println!("The value of x is: {}", x);
 >     }
+
+Another big difference is that in other programming language variables are always references (like Java or Python). In C++, a variable has a value, and it is copied to  new variable in assignation. But Rust moves the value. It doesn't see  types as copyable ("does not implement the Copy trait").
+
+(We would not see this with 'primitive' types like numbers, since they are just values; they are allowed to be copyable because they are cheap to copy.)
+
+When rust move the variable it could not be used later. 
+>     fn main() {
+>         let s1 = "hello dolly".to_string();
+>         let s2 = s1;
+>         println!("s1 {}", s1);
+>     }
+that would generate the following error
+error[E0382]: use of moved value: `s1`
+>      --> move1.rs:5:22
+>       |
+>     4 |     let s2 = s1;
+>       |         -- value moved here
+>     5 |     println!("s1 {}", s1);
+>       |                      ^^ value used here after move
+>       |
+>       = note: move occurs because `s1` has type `std::string::String`,
+>       which does not implement the `Copy` trait
+
 
 ## Ownership
 
