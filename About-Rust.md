@@ -36,7 +36,7 @@ When rust move the variable it could not be used later.
 >         println!("s1 {}", s1);
 >     }
 that would generate the following error
-error[E0382]: use of moved value: `s1`
+>     error[E0382]: use of moved value: `s1`
 >      --> move1.rs:5:22
 >       |
 >     4 |     let s2 = s1;
